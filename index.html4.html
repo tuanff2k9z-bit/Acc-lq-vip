@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACC LQ VIP</title>
+<style>
+:root{--bg:#0f1626;--panel:#1a2840;--line:#2a3d5c;--cy:#7ff4ff;--tx:#e8eef7;--mu:#8fa3c0;--ok:#5be39a;--er:#ff7a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{background:#18283f;text-align:center;padding:20px 16px 14px}
+header h1{margin:0;color:var(--cy);font-size:28px;letter-spacing:1px}
+header p{margin:4px 0 0;color:var(--mu);font-size:14px}
+nav{position:sticky;top:0;z-index:5;display:flex;background:#0b1220;border-bottom:1px solid var(--line)}
+nav button{flex:1;margin:0;border:0;border-radius:0;background:transparent;color:var(--mu);padding:14px 4px;font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+nav button.on{color:var(--cy);border-bottom-color:var(--cy)}
+main{max-width:480px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:18px;color:var(--cy)}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1a2d;color:var(--tx);font-size:16px;font-family:inherit}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:var(--cy);color:#06222a;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+button.ghost{background:transparent;color:var(--mu);border:1px solid var(--line);margin-top:8px;font-weight:500}
+button.del{width:auto;margin:0;padding:4px 12px;font-size:13px;background:transparent;color:var(--er);border:1px solid var(--er)}
+.bal{font-size:34px;font-weight:800;color:var(--cy)}
+.sub{display:flex;gap:6px;margin-bottom:16px}
+.sub button{margin:0;padding:10px 4px;background:var(--panel);color:var(--mu);border:1px solid var(--line);font-size:14px}
+.sub button.on{background:var(--cy);color:#06222a;border-color:var(--cy)}
+.qr{display:block;width:100%;max-width:260px;margin:12px auto;border-radius:10px;background:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border:0}
+.row b.in{color:var(--ok)} .row b.out{color:var(--er)}
+.row small{display:block;color:var(--mu)}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:15px}
+.kv span:first-child{color:var(--mu)}
+.copy{width:auto;margin:0;padding:2px 10px;font-size:13px}
+.msg{margin-top:10px;font-size:14px;min-height:20px}
+.msg.er{color:var(--er)} .msg.ok{color:var(--ok)}
+.acc h3{margin:0 0 4px;font-size:18px}
+.acc p{margin:0 0 10px;color:var(--mu);font-size:14px;white-space:pre-wrap}
+.price{font-size:22px;font-weight:800;color:var(--cy)}
+.info{margin-top:8px;padding:10px;border-radius:10px;background:#0f1a2d;border:1px dashed var(--cy);font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre-wrap;word-break:break-all}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:12px;background:#0f1a2d}
+.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;margin-right:10px;background:#0f1a2d}
+.row .l{display:flex;align-items:center;min-width:0}
+.btns{display:flex;gap:6px}
+button.alt{color:var(--cy);border-color:var(--cy)}
+.prev{display:block;max-width:100%;max-height:200px;border-radius:10px;margin-top:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><h1>ACC LQ VIP</h1><p>Shop giới thiệu tài khoản Liên Quân Mobile</p></header>
+<nav>
+  <button id="n1" class="on">Danh sách acc</button>
+  <button id="n2">Nạp tiền</button>
+  <button id="n3" class="hide">Quản trị</button>
+</nav>
+<main>
+
+<!-- MỤC 1: DANH SÁCH ACC -->
+<section id="pg1">
+  <div id="shopMsg" class="msg"></div>
+  <div id="accList"></div>
+</section>
+
+<!-- MỤC 2: NẠP TIỀN, LỊCH SỬ, ACC ĐÃ MUA -->
+<section id="pg2" class="hide">
+  <div id="auth" class="card hide">
+    <h2 id="authTitle">Đăng nhập</h2>
+    <label for="em">Email</label>
+    <input id="em" type="email" autocomplete="email">
+    <label for="pw">Mật khẩu (từ 6 ký tự)</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="authBtn">Đăng nhập</button>
+    <button id="authSwitch" class="ghost">Chưa có tài khoản? Đăng ký</button>
+    <div id="authMsg" class="msg"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card">
+      <div style="color:var(--mu);font-size:14px" id="who"></div>
+      <div class="bal" id="bal">0đ</div>
+      <button id="out" class="ghost">Đăng xuất</button>
+    </div>
+    <div class="sub">
+      <button id="t1" class="on">Nạp tiền</button>
+      <button id="t2">Lịch sử</button>
+      <button id="t3">Acc đã mua</button>
+    </div>
+
+    <div id="p1" class="card">
+      <h2>Nạp tiền</h2>
+      <label for="amt">Số tiền muốn nạp (đ)</label>
+      <input id="amt" type="number" inputmode="numeric" min="10000" step="1000" placeholder="50000">
+      <img id="qr" class="qr hide" alt="Mã QR chuyển khoản">
+      <div class="kv"><span>Ngân hàng</span><b id="kBank"></b></div>
+      <div class="kv"><span>Số tài khoản</span><b id="kAcc"></b></div>
+      <div class="kv"><span>Chủ tài khoản</span><b id="kName"></b></div>
+      <div class="kv"><span>Nội dung CK</span><span><b id="kCode"></b> <button class="copy" id="cp">Sao chép</button></span></div>
+      <div class="msg" style="color:var(--mu)">Chuyển đúng nội dung. Tiền vào, số dư tự cộng trong vài giây.</div>
+    </div>
+
+    <div id="p2" class="card hide"><h2>Lịch sử giao dịch</h2><div id="hist"></div></div>
+    <div id="p3" class="card hide"><h2>Acc đã mua</h2><div id="orders"></div></div>
+  </div>
+</section>
+
+<!-- MỤC 3: QUẢN TRỊ (chỉ admin thấy) -->
+<section id="pg3" class="hide">
+  <div class="card">
+    <h2>Thêm acc vào danh sách</h2>
+    <label for="aName">Tên acc</label>
+    <input id="aName" placeholder="Acc Liên Quân #002">
+    <label for="aDesc">Mô tả (hiện công khai)</label>
+    <textarea id="aDesc" rows="2" placeholder="50 tướng, 100 trang phục"></textarea>
+    <label for="aPrice">Giá (đ)</label>
+    <input id="aPrice" type="number" inputmode="numeric" placeholder="50000">
+    <label for="aImg">Ảnh minh hoạ (không bắt buộc)</label>
+    <input id="aImg" type="file" accept="image/*">
+    <img id="aPrev" class="prev hide" alt="">
+    <label for="aInfo">Tài khoản + mật khẩu (chỉ người mua thấy)</label>
+    <textarea id="aInfo" rows="3" placeholder="tk: abc&#10;mk: 123456"></textarea>
+    <button id="aAdd">Thêm acc</button>
+    <div id="aMsg" class="msg"></div>
+  </div>
+  <div class="card"><h2>Acc đang bán</h2><div id="aList"></div></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const BANK = "MB";
+const ACC  = "0364127492";
+const NAME = "PHAM VAN TUAN";
+
+const sb = supabase.createClient("https://lpkgbfybqrsyzvqaplhq.supabase.co","sb_publishable_V8A7X8VH3B4JGnAnUIDTdw_rpVnwMwb");
+const $ = id => document.getElementById(id);
+const vnd = n => Number(n).toLocaleString("vi-VN") + "đ";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let mode = "login", profile = null, timer = null, logged = false;
+
+/* ---------- chuyển mục ---------- */
+function page(n){
+  [1,2,3].forEach(i => { $("pg"+i).classList.toggle("hide", i!==n); $("n"+i).classList.toggle("on", i===n); });
+  window.scrollTo(0,0);
+  if(n===1) loadShop();
+  if(n===3) loadAdminList();
+}
+$("n1").onclick=()=>page(1); $("n2").onclick=()=>page(2); $("n3").onclick=()=>page(3);
+
+/* ---------- mục 1: danh sách acc ---------- */
+async function loadShop(){
+  const {data,error} = await sb.from("products").select("id,name,description,price,image_url").order("created_at",{ascending:false});
+  const box = $("accList");
+  if(error) return box.innerHTML='<div class="card" style="color:var(--er)">Không tải được danh sách acc.</div>';
+  if(!data.length) return box.innerHTML='<div class="card" style="color:var(--mu)">Chưa có acc nào. Quay lại sau nhé.</div>';
+  box.innerHTML = data.map(a=>`
+    <div class="card acc">
+      ${a.image_url?`<a href="${esc(a.image_url)}" target="_blank" rel="noopener"><img class="pic" loading="lazy" src="${esc(a.image_url)}" alt="${esc(a.name)}"></a>`:""}
+      <h3>${esc(a.name)}</h3>
+      <p>${esc(a.description)}</p>
+      <div class="price">${vnd(a.price)}</div>
+      <button data-buy="${a.id}" data-name="${esc(a.name)}" data-price="${a.price}">Mua bằng số dư</button>
+    </div>`).join("");
+}
+$("accList").onclick = async e => {
+  const b = e.target.closest("[data-buy]"); if(!b) return;
+  const sm = $("shopMsg");
+  if(!logged){ page(2); return msgAuth("Đăng nhập để mua acc.","er"); }
+  if(!confirm(`Mua "${b.dataset.name}" với giá ${vnd(b.dataset.price)}?`)) return;
+  b.disabled = true; sm.textContent="Đang xử lý..."; sm.className="msg";
+  const {data,error} = await sb.rpc("buy_product",{p_id:Number(b.dataset.buy)});
+  if(error || data!=="ok"){
+    const t = {balance:"Số dư không đủ. Hãy nạp thêm tiền.",sold:"Acc này vừa được bán.",login:"Hãy đăng nhập lại."}[data] || "Mua không thành công.";
+    sm.textContent=t; sm.className="msg er"; b.disabled=false;
+    return loadShop();
+  }
+  sm.textContent=""; await loadProfile(); page(2); sub(3);
+};
+
+/* ---------- đăng nhập / đăng ký ---------- */
+function msgAuth(t,c){ const m=$("authMsg"); m.textContent=t||""; m.className="msg "+(c||""); }
+$("authSwitch").onclick = () => {
+  mode = mode==="login" ? "signup" : "login";
+  $("authTitle").textContent = mode==="login" ? "Đăng nhập" : "Đăng ký";
+  $("authBtn").textContent = mode==="login" ? "Đăng nhập" : "Đăng ký";
+  $("authSwitch").textContent = mode==="login" ? "Chưa có tài khoản? Đăng ký" : "Đã có tài khoản? Đăng nhập";
+  msgAuth();
+};
+$("authBtn").onclick = async () => {
+  const email=$("em").value.trim(), password=$("pw").value;
+  if(!email || password.length<6) return msgAuth("Nhập email và mật khẩu từ 6 ký tự.","er");
+  msgAuth("Đang xử lý...");
+  const r = mode==="login" ? await sb.auth.signInWithPassword({email,password}) : await sb.auth.signUp({email,password});
+  if(r.error) return msgAuth(r.error.message,"er");
+  if(mode==="signup" && !r.data.session){
+    const l = await sb.auth.signInWithPassword({email,password});
+    if(l.error) return msgAuth("Đã đăng ký. Hãy bấm Đăng nhập.","ok");
+  }
+  start();
+};
+$("out").onclick = async () => {
+  await sb.auth.signOut(); clearInterval(timer);
+  logged=false; profile=null; $("n3").classList.add("hide"); showWallet(false); page(1);
+};
+function showWallet(l){ $("auth").classList.toggle("hide", l); $("app").classList.toggle("hide", !l); }
+
+/* ---------- mục 2: ví ---------- */
+function sub(n){
+  [1,2,3].forEach(i => { $("p"+i).classList.toggle("hide", i!==n); $("t"+i).classList.toggle("on", i===n); });
+  if(n===2) loadHist();
+  if(n===3) loadOrders();
+}
+$("t1").onclick=()=>sub(1); $("t2").onclick=()=>sub(2); $("t3").onclick=()=>sub(3);
+
+async function loadProfile(){
+  const {data} = await sb.from("profiles").select("*").maybeSingle();
+  if(!data) return;
+  profile = data;
+  $("who").textContent = data.email;
+  $("bal").textContent = vnd(data.balance);
+  $("kCode").textContent = data.topup_code;
+  $("n3").classList.toggle("hide", !data.is_admin);
+}
+async function loadHist(){
+  const {data,error} = await sb.from("transactions").select("*").order("created_at",{ascending:false}).limit(50);
+  const h=$("hist");
+  if(error) return h.textContent="Không tải được lịch sử.";
+  if(!data.length) return h.innerHTML='<div style="color:var(--mu)">Chưa có giao dịch.</div>';
+  h.innerHTML = data.map(t=>{
+    const inn = t.amount>0;
+    return `<div class="row"><div>${inn?"Nạp tiền":esc(t.content||"Mua acc")}<small>${new Date(t.created_at).toLocaleString("vi-VN")}</small></div><b class="${inn?"in":"out"}">${inn?"+":"-"}${vnd(Math.abs(t.amount))}</b></div>`;
+  }).join("");
+}
+async function loadOrders(){
+  const {data,error} = await sb.from("orders").select("*").order("created_at",{ascending:false});
+  const o=$("orders");
+  if(error) return o.textContent="Không tải được danh sách.";
+  if(!data.length) return o.innerHTML='<div style="color:var(--mu)">Bạn chưa mua acc nào.</div>';
+  o.innerHTML = data.map(x=>`<div style="margin-bottom:16px"><b>${esc(x.product_name)}</b> · ${vnd(x.price)}<small style="display:block;color:var(--mu)">${new Date(x.created_at).toLocaleString("vi-VN")}</small><div class="info">${esc(x.login_info)}</div></div>`).join("");
+}
+function qr(){
+  if(!profile) return;
+  const a = parseInt($("amt").value,10);
+  let u = `https://img.vietqr.io/image/${BANK}-${ACC}-compact2.png?addInfo=${profile.topup_code}&accountName=${encodeURIComponent(NAME)}`;
+  if(a>=1000) u += `&amount=${a}`;
+  $("qr").src = u; $("qr").classList.remove("hide");
+}
+$("amt").oninput = qr;
+$("cp").onclick = () => { navigator.clipboard.writeText($("kCode").textContent); $("cp").textContent="Đã chép"; setTimeout(()=>$("cp").textContent="Sao chép",1500); };
+
+/* ---------- mục 3: quản trị ---------- */
+function am(t,c){ const m=$("aMsg"); m.textContent=t||""; m.className="msg "+(c||""); }
+async function shrink(file){            // thu nhỏ ảnh còn tối đa 900px để tải nhanh
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 900/Math.max(bmp.width,bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,"image/jpeg",0.82));
+}
+async function upload(file){
+  const blob = await shrink(file);
+  const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const {error} = await sb.storage.from("acc-images").upload(path, blob, {contentType:"image/jpeg"});
+  if(error) throw error;
+  return sb.storage.from("acc-images").getPublicUrl(path).data.publicUrl;
+}
+$("aImg").onchange = () => {
+  const f=$("aImg").files[0], v=$("aPrev");
+  if(!f){ v.classList.add("hide"); return; }
+  v.src = URL.createObjectURL(f); v.classList.remove("hide");
+};
+$("aAdd").onclick = async () => {
+  const name=$("aName").value.trim(), desc=$("aDesc").value.trim(), price=parseInt($("aPrice").value,10), info=$("aInfo").value.trim();
+  if(!name || !price || price<=0 || !info) return am("Nhập đủ tên, giá và tài khoản + mật khẩu.","er");
+  $("aAdd").disabled = true; am("Đang thêm...");
+  let img = "";
+  try{ const f=$("aImg").files[0]; if(f){ am("Đang tải ảnh lên..."); img = await upload(f); } }
+  catch(e){ $("aAdd").disabled=false; return am("Tải ảnh không thành công. Kiểm tra đã chạy images.sql chưa.","er"); }
+  const {data,error} = await sb.rpc("admin_add_product",{p_name:name,p_desc:desc,p_price:price,p_info:info,p_image:img});
+  $("aAdd").disabled = false;
+  if(error || data!=="ok") return am("Thêm không thành công.","er");
+  ["aName","aDesc","aPrice","aInfo","aImg"].forEach(i=>$(i).value="");
+  $("aPrev").classList.add("hide");
+  am("Đã thêm acc vào danh sách.","ok"); loadAdminList();
+};
+async function loadAdminList(){
+  const {data} = await sb.from("products").select("id,name,price,image_url").order("created_at",{ascending:false});
+  const l=$("aList");
+  if(!data||!data.length) return l.innerHTML='<div style="color:var(--mu)">Chưa có acc nào.</div>';
+  l.innerHTML = data.map(p=>`<div class="row"><div class="l">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:""}<div>${esc(p.name)}<small>${vnd(p.price)}</small></div></div><div class="btns"><button class="del alt" data-img="${p.id}">Ảnh</button><button class="del" data-del="${p.id}">Xóa</button></div></div>`).join("");
+}
+let imgFor = null;
+const pick = document.createElement("input"); pick.type="file"; pick.accept="image/*";
+pick.onchange = async () => {
+  const f = pick.files[0]; pick.value=""; if(!f || !imgFor) return;
+  try{ const url = await upload(f); await sb.rpc("admin_set_image",{p_id:imgFor,p_image:url}); }
+  catch(e){ alert("Tải ảnh không thành công."); }
+  loadAdminList();
+};
+$("aList").onclick = async e => {
+  const i=e.target.closest("[data-img]"); if(i){ imgFor=Number(i.dataset.img); return pick.click(); }
+  const b=e.target.closest("[data-del]"); if(!b || !confirm("Xóa acc này khỏi danh sách?")) return;
+  await sb.rpc("admin_delete_product",{p_id:Number(b.dataset.del)}); loadAdminList();
+};
+
+/* ---------- khởi động ---------- */
+async function start(){
+  logged = true; showWallet(true);
+  $("kBank").textContent=BANK; $("kAcc").textContent=ACC; $("kName").textContent=NAME;
+  await loadProfile(); qr(); sub(1);
+  clearInterval(timer);
+  timer = setInterval(async()=>{ const old=profile&&profile.balance; await loadProfile(); if(profile&&old!==profile.balance&&!$("p2").classList.contains("hide")) loadHist(); },5000);
+}
+loadShop();
+sb.auth.getSession().then(({data})=> data.session ? start() : showWallet(false));
+</script>
+</body>
+</html>
